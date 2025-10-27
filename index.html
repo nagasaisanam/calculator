@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+        <div class="btns">
+            <button onclick="addto('8')">8</button>
+            <button onclick="addto('7')">7</button>
+            <button onclick="addto('9')">9</button>
+            <button onclick="addto('+')">+</button>
+            <button onclick="addto('4')">4</button>
+            <button onclick="addto('5')">5</button>
+            <button onclick="addto('6')">6</button>
+            <button onclick="addto('-')">-</button>
+            <button onclick="addto('1')">1</button>
+            <button onclick="addto('2')">2</button>
+            <button onclick="addto('3')">3</button>
+            <button onclick="addto('*')">*</button>
+            <button onclick="addto('0')">0</button>
+            <button onclick="addto('.')">.</button>
+            <button onclick="clear1()">AC</button>
+            <button onclick="addto('/')">/</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="d()">r</button>
+        </div>
+    </div>
+    <script>
+        const display=document.getElementById("display")
+        function addto(input){
+            display.value+=input;
+        }
+        function calculate(){
+            display.value=eval(display.value)
+        }
+        function clear1(){
+            display.value='0'
+        }
+        function d()
+        {
+            if(display.value.length>1){
+                display.value=display.value.slice(0,-1);
+            }
+            else{
+                display.value=0
+            }
+            
+        }
+
+    </script>
+    
+    
+</body>
+</html>
